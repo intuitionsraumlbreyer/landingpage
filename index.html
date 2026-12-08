@@ -11,7 +11,7 @@
 <body>
 <header><nav>
 <a href="/" class="logo"><img src="images/intuitionsraum-logo-louisa-breyer.png" alt="Intuitionsraum &ndash; Louisa Breyer, psychologisch-humanistische Prozessbegleitung in Saarburg"></a>
-<ul><li><a href="/" class="active">Home</a></li><li class="has-dropdown"><a href="ueber-mich.html">&#220;ber mich</a><ul class="dropdown"><li><a href="ueber-mich.html">&#220;ber mich</a></li><li><a href="naehkaestchen.html">Aus dem N&auml;hk&auml;stchen</a></li></ul></li><li><a href="angebote.html">Angebote</a></li><li><a href="faq.html">FAQ</a></li><li><a href="kosten.html">Kosten</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="co-kreativ.html">Co-Kreation</a></li></ul>
+<ul><li><a href="/" class="active">Home</a></li><li class="has-dropdown"><a href="ueber-mich.html">&#220;ber mich</a><ul class="dropdown"><li><a href="ueber-mich.html">&#220;ber mich</a></li><li><a href="naehkaestchen.html">Aus dem N&auml;hk&auml;stchen</a></li></ul></li><li class="has-dropdown"><a href="angebote.html">Angebote</a><ul class="dropdown"><li><a href="angebote.html">Individualbegleitung</a></li><li><a href="gruppen.html">Gruppen &amp; Veranstaltungen</a></li></ul></li><li><a href="faq.html">FAQ</a></li><li><a href="kosten.html">Kosten</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="co-kreativ.html">Co-Kreation</a></li></ul>
 </nav></header>
 
 <section class="hero" id="home">
@@ -67,6 +67,7 @@
 
 <section>
     <h2>Meine Angebote auf einen Blick</h2>
+    <h3 class="angebot-kategorie-klein"><a href="angebote.html">Individualbegleitung</a></h3>
     <div class="teaser-grid">
         <a href="angebote.html#einzelgespraeche" class="teaser-karte">
             <h3>Einzelgespr&auml;che &ndash; Selbstkontakt st&auml;rken</h3>
@@ -90,7 +91,34 @@
             m&ouml;chten, sondern auch sich selbst.</p>
         </a>
     </div>
-    <a href="angebote.html" class="btn-mehr">Mehr &uuml;ber mein Angebot erfahren &rarr;</a>
+    <h3 class="angebot-kategorie-klein"><a href="gruppen.html">Gruppen &amp; Veranstaltungen</a></h3>
+    <!-- Die nächsten Termine: data-bis = letzter Tag, an dem die Karte angezeigt wird (danach blendet shared.js sie aus) -->
+    <div class="termin-teaser-grid" data-termine data-max="3">
+        <a href="gruppe-wer-bin-ich.html" class="teaser-karte hervorgehoben" data-bis="2027-01-25">
+            <span class="teaser-datum">25. Januar bis 3. April 2027</span>
+            <span class="teaser-art">Frauengruppe &middot; 7 Termine</span>
+            <h3>Wer bin ich, wenn ich niemand sein muss?</h3>
+            <p>Ein Erfahrungsraum f&uuml;r Frauen, die sich selbst jenseits vertrauter Rollen begegnen m&ouml;chten.
+            Intuitionsraum, Saarburg.</p>
+        </a>
+        <a href="gruppen.html#auf-den-spuren-meines-ja" class="teaser-karte" data-bis="2027-03-16">
+            <span class="teaser-datum">Di, 16. M&auml;rz 2027 &middot; 18:30 Uhr</span>
+            <span class="teaser-art">Abendveranstaltung</span>
+            <h3>Auf den Spuren meines JA</h3>
+            <p>Ein Abend &uuml;ber das Ja zu den eigenen Gef&uuml;hlen und Bed&uuml;rfnissen. Zentrum Annette
+            Blasius, Merzig-Brotdorf.</p>
+        </a>
+        <a href="gruppen.html#vortrag-selbstkontakt" class="teaser-karte" data-bis="2027-04-13">
+            <span class="teaser-datum">Di, 13. April 2027 &middot; 18:00 Uhr</span>
+            <span class="teaser-art">Vortrag</span>
+            <h3>Selbstkontakt &ndash; die wichtigste Beziehung in meinem Leben</h3>
+            <p>Bei den NetzwerkFrauen, Lothringer Hof, Merzig.</p>
+        </a>
+        <p class="keine-termine" data-keine-termine hidden>Neue Termine sind in Planung. Folge mir gerne auf
+        <a href="https://www.instagram.com/intuitionsraum" target="_blank" rel="noopener">Instagram</a>, dann
+        erf&auml;hrst Du frühzeitig davon.</p>
+    </div>
+    <a href="gruppen.html" class="btn-mehr">Alle Gruppen &amp; Veranstaltungen &rarr;</a>
 </section>
 
 <section>
@@ -138,7 +166,7 @@
 
 <footer>
 <p>&copy; <span class="copyright-year">2026</span> Intuitionsraum &ndash; Louisa Breyer</p>
-<p><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a> | <a href="https://www.instagram.com/intuitionsraum" target="_blank" rel="noopener">Instagram</a></p>
+<p><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a> | <a href="https://www.instagram.com/intuitionsraum" target="_blank" rel="noopener">Instagram</a> | <a href="https://maps.app.goo.gl/fkWdbuFfZm3Gt96u5" target="_blank" rel="noopener">Google-Profil</a></p>
 </footer>
 
 <script src="shared.js"></script>

@@ -15,6 +15,8 @@
     --text-color:       #333333;
     --text-light:       #666666;
     --white:            #FFFFFF;
+    --macchiato:        #7A5638;   /* Mokka, Akzentfarbe wie auf Instagram */
+    --macchiato-hell:   #efe2d6;
 }
 
 /* ----------------------------------------
@@ -351,6 +353,135 @@ h2.unterabschnitt {
 .angebot-block p:last-child,
 .angebot-block ul:last-child { margin-bottom: 0; }
 
+.angebot-kategorie-klein {
+    font-size: 1.1rem;
+    margin: 1.75rem 0 0;
+}
+.angebot-kategorie-klein a { color: var(--primary-color); text-decoration: none; }
+.angebot-kategorie-klein a:hover { text-decoration: underline; }
+
+/* Terminkarten (Gruppen & Veranstaltungen) */
+.termin-karte {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1.5rem;
+    background-color: var(--bg-light);
+    border-left: 4px solid var(--secondary-color);
+    border-radius: 8px;
+    padding: 1.5rem 1.75rem;
+    margin: 1.5rem 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.termin-datum {
+    text-align: center;
+    color: var(--primary-color);
+    border-right: 1px solid var(--secondary-color);
+    padding-right: 1.25rem;
+    line-height: 1.3;
+}
+.termin-datum .tag { display: block; font-size: 2.2rem; font-weight: bold; }
+.termin-datum .monat { display: block; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.termin-datum .bis { display: block; font-size: 0.8rem; font-style: italic; margin: 0.35rem 0 0.1rem; opacity: 0.85; }
+.termin-datum .tag-ende { font-size: 1.6rem; }
+.termin-datum .jahr { display: block; font-size: 0.85rem; color: var(--text-light); }
+.termin-art {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: var(--accent-color);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: 4px;
+    padding: 0.1rem 0.55rem;
+    margin-bottom: 0.4rem;
+}
+.folgen-links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+.folgen-links .btn-mehr { margin-top: 0; }
+.folgen-links.links-start { justify-content: flex-start; }
+
+/* Hinweisfeld, falls sich beim "Interesse melden" kein E-Mail-Programm öffnet */
+.mail-hilfe {
+    background: var(--white);
+    color: var(--text-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+    text-align: left;
+}
+.mail-hilfe p { margin: 0 0 0.75rem; text-align: left; }
+.mail-hilfe p:last-child { margin-bottom: 0; }
+.mail-hilfe-knoepfe { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.mail-hilfe-knoepfe button {
+    font-family: 'Georgia', serif;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--macchiato);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--macchiato) !important;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+.mail-hilfe-knoepfe button:hover { background: var(--macchiato-hell); }
+.termin-karte.hervorgehoben .btn-mehr.interesse-mail {
+    background-color: transparent;
+    color: var(--white) !important;
+    border: 1px solid var(--white);
+}
+.termin-karte.hervorgehoben .btn-mehr.interesse-mail:hover { background-color: rgba(255,255,255,0.15); }
+
+/* Hervorgehobenes Angebot (z. B. aktuelle Frauengruppe) */
+.termin-karte.hervorgehoben {
+    background: var(--macchiato);
+    color: var(--white);
+    border-left: 6px solid var(--secondary-color);
+    box-shadow: 0 8px 22px rgba(122, 86, 56, 0.35);
+}
+.termin-karte.hervorgehoben .termin-datum { border-right-color: rgba(255,255,255,0.4); color: var(--white); }
+.termin-karte.hervorgehoben .termin-datum .jahr { color: var(--macchiato-hell); }
+.termin-karte.hervorgehoben .termin-inhalt h3,
+.termin-karte.hervorgehoben .termin-fakten strong { color: var(--white); }
+.termin-karte.hervorgehoben .btn-mehr { background-color: var(--white); color: var(--macchiato) !important; }
+.termin-karte.hervorgehoben .btn-mehr:hover { background-color: var(--macchiato-hell); }
+.termin-karte.hervorgehoben .termin-hinweis { background-color: var(--white); color: var(--macchiato); }
+.termin-hinweis {
+    display: inline-block;
+    background-color: var(--macchiato);
+    color: var(--white);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: 4px;
+    padding: 0.1rem 0.55rem;
+    margin: 0 0.4rem 0.4rem 0;
+}
+.teaser-karte.hervorgehoben {
+    background: var(--macchiato);
+    border-top: 4px solid var(--secondary-color);
+    box-shadow: 0 8px 22px rgba(122, 86, 56, 0.35);
+}
+.teaser-karte.hervorgehoben h3,
+.teaser-karte.hervorgehoben p { color: var(--white); }
+.teaser-karte.hervorgehoben:hover { border-top-color: var(--white); }
+@media (max-width: 600px) {
+    .termin-karte.hervorgehoben .termin-datum { border-bottom-color: rgba(255,255,255,0.4); }
+}
+
+.termin-inhalt h3 { margin: 0 0 0.5rem; color: var(--primary-color); font-size: 1.2rem; }
+.termin-fakten { list-style: none; padding: 0; margin: 0 0 1rem; font-size: 0.95rem; }
+.termin-fakten li { margin-bottom: 0.2rem; }
+.termin-fakten strong { color: var(--primary-color); }
+.termin-inhalt p:last-child { margin-bottom: 0; }
+.termin-inhalt .btn-mehr { margin-top: 0.25rem; }
+@media (max-width: 600px) {
+    .termin-karte { grid-template-columns: 1fr; gap: 0.75rem; }
+    .termin-datum { border-right: none; border-bottom: 1px solid var(--secondary-color); padding: 0 0 0.75rem; text-align: left; }
+    .termin-datum .tag, .termin-datum .monat, .termin-datum .jahr { display: inline; margin-right: 0.35rem; font-size: 1.2rem; }
+    .termin-datum .bis { display: inline; margin: 0 0.35rem 0 0; font-size: 1rem; }
+}
+
 .angebot-nr {
     display: inline-block;
     background-color: var(--secondary-color);
@@ -434,6 +565,21 @@ h2.unterabschnitt {
 
 .format-karte .format-icon { font-size: 2rem; display: block; margin-bottom: 0.6rem; }
 .format-karte p { text-align: center; font-size: 0.9rem; margin: 0; }
+
+/* Sprung-Links oben auf einer Seite (z. B. Kosten) */
+.seiten-sprung { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1rem; }
+.seiten-sprung a {
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease;
+}
+.seiten-sprung a:hover { background-color: var(--bg-light); }
+.sprung-ziel { scroll-margin-top: 110px; }
+
 .format-karte strong { display: block; color: var(--primary-color); font-size: 0.95rem; margin-bottom: 0.3rem; }
 
 /* ----------------------------------------
@@ -513,6 +659,44 @@ a.teaser-karte {
 .teaser-karte h3 { margin-top: 0; font-size: 1rem; color: var(--primary-color); }
 .teaser-karte p { font-size: 0.9rem; margin: 0; }
 .teaser-karte.voll { grid-column: span 2; }
+
+[hidden] { display: none !important; }
+
+/* Termin-Teaser auf der Startseite (die nächsten 3 Termine) */
+.termin-teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0 1.25rem;
+}
+.termin-teaser-grid .teaser-karte { display: flex; flex-direction: column; }
+.teaser-datum {
+    display: block;
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+.teaser-art {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--secondary-color);
+    color: var(--accent-color);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: 4px;
+    padding: 0.05rem 0.5rem;
+    margin-bottom: 0.6rem;
+}
+.termin-teaser-grid .teaser-karte h3 { margin-bottom: 0.5rem; }
+.termin-teaser-grid .teaser-karte p { text-align: left; }
+.teaser-karte.hervorgehoben .teaser-datum { color: var(--white); }
+.teaser-karte.hervorgehoben .teaser-art { background-color: var(--white); color: var(--macchiato); }
+.keine-termine { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 768px) {
+    .termin-teaser-grid { grid-template-columns: 1fr; }
+}
 
 /* ----------------------------------------
    Über-mich-Preview (Startseite: Bild + Text nebeneinander)

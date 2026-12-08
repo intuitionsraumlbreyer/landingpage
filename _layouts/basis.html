@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title }}{% if page.layout == "beitrag" %} – Blog{% endif %} | Intuitionsraum</title>
+<meta name="description" content="{{ page.beschreibung | default: page.excerpt | strip_html | strip_newlines | truncate: 160 | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Intuitionsraum">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.beschreibung | default: page.excerpt | strip_html | strip_newlines | truncate: 160 | escape }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+{% if page.bild %}<meta property="og:image" content="{{ site.url }}{{ page.bild }}">
+{% endif %}<meta property="og:type" content="{% if page.layout == 'beitrag' %}article{% else %}website{% endif %}">
+<link rel="alternate" type="application/atom+xml" title="Intuitionsraum – Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/shared.css">
+</head>
+<body>
+{% include header.html %}
+
+{{ content }}
+
+{% include footer.html %}
+</body>
+</html>

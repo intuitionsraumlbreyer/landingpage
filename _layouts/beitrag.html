@@ -1,0 +1,32 @@
+---
+layout: basis
+---
+<div class="subhero">
+    <h1>{{ page.title }}</h1>
+    <p class="blog-meta">{% include datum.html datum=page.date %}{% if page.kategorien %} &middot; {{ page.kategorien | join: " &middot; " }}{% endif %}</p>
+</div>
+
+<div class="container">
+
+<article class="blog-beitrag">
+{% if page.bild %}
+    <img class="blog-titelbild" src="{{ page.bild }}" alt="{{ page.bild_alt | default: page.title | escape }}">
+{% endif %}
+
+{{ content }}
+
+</article>
+
+<div class="cta-box">
+    <h2>Hat dich dieser Beitrag ber&uuml;hrt?</h2>
+    <p style="text-align:center">Wenn du mit mir dar&uuml;ber ins Gespr&auml;ch kommen m&ouml;chtest, freue ich mich &uuml;ber deine Nachricht.</p>
+    <a href="/kontakt.html" class="btn-mehr">Kontakt aufnehmen &rarr;</a>
+</div>
+
+<nav class="blog-weiter" aria-label="Weitere Beitr&auml;ge">
+    {% if page.previous %}<a href="{{ page.previous.url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    <a href="/blog.html">Alle Beitr&auml;ge</a>
+    {% if page.next %}<a href="{{ page.next.url }}">{{ page.next.title }} &rarr;</a>{% else %}<span></span>{% endif %}
+</nav>
+
+</div>

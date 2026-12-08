@@ -1,0 +1,33 @@
+---
+layout: basis
+title: Blog – Gedanken und Impulse
+beschreibung: "Der Blog vom Intuitionsraum in Saarburg: Gedanken und Impulse von Louisa Breyer zu Intuition, Selbstkontakt, Gefühlen und innerer Entwicklung."
+---
+<div class="subhero">
+    <h1>Blog</h1>
+    <p>Gedanken und Impulse rund um Intuition, Selbstkontakt und inneres Wachstum.</p>
+</div>
+
+<div class="container">
+
+<section>
+{% if site.posts.size > 0 %}
+    <div class="blog-liste">
+    {% for post in site.posts %}
+        <a href="{{ post.url }}" class="teaser-karte blog-karte">
+            {% if post.bild %}<img src="{{ post.bild }}" alt="" loading="lazy">{% endif %}
+            <div>
+                <span class="teaser-datum">{% include datum.html datum=post.date %}</span>
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.beschreibung | default: post.excerpt | strip_html | truncate: 220 }}</p>
+                <span class="blog-weiterlesen">Weiterlesen &rarr;</span>
+            </div>
+        </a>
+    {% endfor %}
+    </div>
+{% else %}
+    <p class="keine-termine">Hier erscheinen bald die ersten Beitr&auml;ge.</p>
+{% endif %}
+</section>
+
+</div>

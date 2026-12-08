@@ -1,0 +1,42 @@
+# Jekyll-Einstellungen für intuitionsraum.online
+# GitHub Pages baut die Seite damit automatisch. Bestehende .html-Seiten ohne
+# Front Matter (--- oben) werden unverändert übernommen.
+
+title: Intuitionsraum
+description: Psychologisch-humanistische Prozessbegleitung in Saarburg
+url: https://intuitionsraum.online
+lang: de
+
+# Blogbeiträge liegen unter /blog/<titel>.html
+permalink: /blog/:title.html
+
+timezone: Europe/Berlin
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  # Deutsche Anführungszeichen „…“ und ‚…‘
+  smart_quotes: sbquo,lsquo,bdquo,ldquo
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: blog/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: beitrag
+
+# Monatsnamen für die Datumsanzeige
+monate: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+
+exclude:
+  - BLOG-ANLEITUNG.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .idea

@@ -61,7 +61,8 @@ document.querySelectorAll('.email-link').forEach(function(el) {
 document.querySelectorAll('.interesse-mail').forEach(function(el) {
     var email = el.dataset.user + '@' + el.dataset.domain;
     var betreff = el.dataset.betreff || 'Interesse an einer Gruppe';
-    var text = 'Hallo Louisa,\n\n' +
+    // Eigener Text über data-text möglich (Zeilenumbrüche im HTML als &#10;)
+    var text = el.dataset.text || 'Hallo Louisa,\n\n' +
         'ich interessiere mich für die Gruppe und würde gerne ein Telefonat mit Dir vereinbaren.\n\n' +
         'Du erreichst mich unter folgender Telefonnummer:\n\n' +
         'Am besten passt es mir:\n\n' +

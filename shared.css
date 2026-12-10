@@ -824,3 +824,6 @@ footer a:hover { text-decoration: underline; }
     .blog-karte p, .blog-weiterlesen { display: none; }
     .blog-weiter { flex-direction: column; align-items: center; text-align: center; }
 }
+
+/* Hinweis unter Buttons, die auf externe Seiten führen */
+.extern-hinweis { font-size: 0.85em; opacity: 0.75; margin-top: -0.4em; }

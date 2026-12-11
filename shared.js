@@ -117,3 +117,16 @@ document.querySelectorAll('.faq-frage').forEach(function(btn) {
         }
     });
 });
+
+// Mobil: Kopfleiste blendet beim Runterscrollen aus und beim Hochscrollen wieder ein.
+(function() {
+    var header = document.querySelector('header');
+    if (!header) return;
+    var letzte = window.pageYOffset;
+    window.addEventListener('scroll', function() {
+        var jetzt = window.pageYOffset;
+        if (Math.abs(jetzt - letzte) < 8) return;
+        header.classList.toggle('header-versteckt', jetzt > letzte && jetzt > 80);
+        letzte = jetzt;
+    }, { passive: true });
+})();

@@ -177,10 +177,11 @@ li { margin-bottom: 0.5rem; }
 /* ----------------------------------------
    Hero (Startseite)
    ---------------------------------------- */
+/* „Himmel zu Sand“: oben Blau, unten warm-sandig, läuft weich in den Seitenhintergrund aus */
 .hero {
     text-align: center;
-    padding: 4rem 2rem;
-    background: linear-gradient(160deg, #7aaed4 0%, #c8e2f5 60%, #ddeef8 100%);
+    padding: 4rem 2rem 5rem;
+    background: linear-gradient(180deg, #9cc4e2 0%, #d3e6f3 45%, #efe6da 85%, rgba(239, 230, 218, 0) 100%);
     color: var(--accent-color);
 }
 
@@ -192,8 +193,8 @@ li { margin-bottom: 0.5rem; }
    ---------------------------------------- */
 .subhero {
     text-align: center;
-    padding: 2.5rem 2rem;
-    background: linear-gradient(160deg, #7aaed4 0%, #c8e2f5 60%, #ddeef8 100%);
+    padding: 2.5rem 2rem 3.5rem;
+    background: linear-gradient(180deg, #9cc4e2 0%, #d3e6f3 45%, #efe6da 85%, rgba(239, 230, 218, 0) 100%);
     color: var(--white);
 }
 
@@ -220,12 +221,22 @@ li { margin-bottom: 0.5rem; }
 
 .image-gallery img {
     width: 240px; height: auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    border-radius: 24px;   /* sanft gerundet, ohne Schatten */
     transition: transform 0.3s ease;
 }
 
 .image-gallery img:hover { transform: scale(1.05); }
+
+/* Blattform für Querformat-Bilder (Praxisraum, Anfahrt …) */
+.bild-blatt,
+.bild-blatt-gespiegelt {
+    width: 100%; height: auto;
+    display: block;
+    margin: 2rem auto;
+    box-shadow: 0 6px 18px rgba(122, 86, 56, 0.18);
+}
+.bild-blatt            { border-radius: 90px 16px 90px 16px; }
+.bild-blatt-gespiegelt { border-radius: 16px 90px 16px 90px; }
 
 /* ----------------------------------------
    Kosten-Box
@@ -711,8 +722,8 @@ a.teaser-karte {
 .ueber-mich-preview img {
     width: 100%;
     height: auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    border-radius: 999px 999px 14px 14px;   /* Bogenform */
+    box-shadow: 8px 8px 0 var(--secondary-color);
 }
 
 /* ----------------------------------------
@@ -837,9 +848,9 @@ footer a:hover { text-decoration: underline; }
 /* Bild zur eigenen Frauengruppe */
 .gruppe-auftakt { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; margin: 1.5rem 0 2.5rem; }
 .gruppe-auftakt .angebot-block { margin: 0; }
-.gruppe-bild { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: 0 8px 24px rgba(122, 86, 56, 0.18); }
+.gruppe-bild { width: 100%; height: auto; display: block; border-radius: 64px 14px 64px 14px; box-shadow: 0 8px 24px rgba(122, 86, 56, 0.18); }
 .termin-bild { float: right; width: 42%; margin: 0 0 1rem 1.5rem; }
-.termin-bild img { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); transition: transform 0.2s; }
+.termin-bild img { width: 100%; height: auto; display: block; border-radius: 14px 48px 14px 48px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); transition: transform 0.2s; }
 .termin-bild:hover img { transform: scale(1.02); }
 .termin-inhalt .folgen-links { clear: both; }
 @media (max-width: 768px) {
@@ -848,4 +859,4 @@ footer a:hover { text-decoration: underline; }
 }
 
 /* Erdiger Kopfbereich für die eigene Frauengruppe (passend zum Aquarell) */
-.subhero.subhero-erdig { background: linear-gradient(160deg, #c99a6b 0%, #e8cfb2 55%, #f6ebdd 100%); }
+.subhero.subhero-erdig { background: linear-gradient(180deg, #c99a6b 0%, #e3c4a2 45%, #efe6da 85%, rgba(239, 230, 218, 0) 100%); }

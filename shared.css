@@ -860,3 +860,55 @@ footer a:hover { text-decoration: underline; }
 
 /* Erdiger Kopfbereich für die eigene Frauengruppe (passend zum Aquarell) */
 .subhero.subhero-erdig { background: linear-gradient(180deg, #c99a6b 0%, #e3c4a2 45%, #efe6da 85%, rgba(239, 230, 218, 0) 100%); }
+
+/* ---- Fotos im Text (Angebote, Kontakt, Startseite, Über mich) ---- */
+.foto-seite { float: right; width: 290px; max-width: 42%; height: auto; margin: 0.3rem 0 1rem 1.75rem; }
+.foto-seite-a { border-radius: 60% 40% 54% 46% / 46% 58% 42% 54%; }
+.foto-seite-b { border-radius: 44% 56% 40% 60% / 56% 44% 56% 44%; }
+.foto-seite-c { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 40% 60% 56% 44% / 50% 46% 54% 50%; }
+.foto-seite-d { width: 340px; max-width: 46%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 70px 20px 70px 20px; }
+.foto-seite-e { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 62% 38% 46% 54% / 44% 56% 44% 56%; }
+.foto-seite-links { float: left; margin: 0.3rem 1.75rem 1rem 0; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 56% 44% 40% 60% / 46% 54% 50% 50%; }
+.foto-seite-tulpen { width: 330px; aspect-ratio: 16 / 9; border-radius: 22px 80px 22px 80px; }
+.foto-seite-hoch { width: 230px; max-width: 38%; aspect-ratio: 487 / 900; object-fit: cover; border-radius: 90px 22px 90px 22px; }
+.foto-seite-hoch-portrait { width: 250px; max-width: 40%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 22%; border-radius: 62% 38% 54% 46% / 46% 58% 42% 54%; }
+.foto-seite-handy { width: 270px; max-width: 44%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 70px 18px 70px 18px; margin-top: 0; }
+.foto-seite-rathaus { width: 230px; max-width: 38%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; border-radius: 62% 38% 54% 46% / 46% 58% 42% 54%; }
+.foto-seite-blick { width: 210px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px 70px 18px 70px; }
+.foto-seite-raum { width: 400px; max-width: 46%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 80px 22px 80px 22px; margin-top: 0.4rem; }
+.foto-seite-markt { width: 230px; max-width: 38%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 72%; border-radius: 58% 42% 46% 54% / 42% 54% 46% 58%; }
+.angebot-block, .kontakt, section { display: flow-root; }
+@media (max-width: 600px) {
+    .foto-seite, .foto-seite-links { float: none; display: block; width: 100%; max-width: 320px; margin: 0 auto 1.25rem; }
+}
+
+/* ---- Foto-Gestaltung wie im neuen Entwurf: weiche Formen, keine Schatten, keine Drehungen ---- */
+.ueber-mich-preview img, .gruppe-bild, .termin-bild img, .blog-titelbild, .bild-blatt, .bild-blatt-gespiegelt { box-shadow: none; transform: none; }
+
+/* Startseite, Über mich: Foto in asymmetrischer Blob-Form */
+.ueber-mich-preview { grid-template-columns: 240px 1fr; gap: 2.25rem; }
+.ueber-mich-preview img.foto-ueber-blob { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; border-radius: 62% 38% 54% 46% / 46% 58% 42% 54%; }
+@media (max-width: 600px) { .ueber-mich-preview { grid-template-columns: 1fr; } .ueber-mich-preview img.foto-ueber-blob { max-width: 240px; margin: 0 auto; } }
+
+/* Startseite, Kontakt: Foto neben den Kontaktdaten */
+.kontakt-grid { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; align-items: center; }
+.kontakt-grid > .kontakt { margin: 0; }
+.foto-bogen { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; display: block; border-radius: 58% 42% 46% 54% / 42% 54% 46% 58%; }
+@media (max-width: 700px) { .kontakt-grid { grid-template-columns: 1fr; gap: 1.5rem; } .foto-bogen { max-width: 260px; margin: 0 auto; } }
+
+/* Über mich: drei Fotos, wellenförmig versetzt */
+.foto-welle { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 1.5rem; align-items: start; max-width: 900px; margin: 2rem auto 3rem; }
+.foto-welle img { width: 100%; object-fit: cover; display: block; box-shadow: none; transform: none; }
+.foto-welle .w1 { height: 340px; margin-top: 40px; border-radius: 50% 50% 46% 54% / 56% 44% 56% 44%; object-position: 50% 30%; }
+.foto-welle .w2 { height: 330px; margin-top: 0; border-radius: 44% 56% 40% 60% / 56% 44% 56% 44%; }
+.foto-welle .w3 { height: 360px; margin-top: 50px; border-radius: 62% 38% 54% 46% / 46% 58% 42% 54%; object-position: 50% 25%; }
+@media (max-width: 700px) {
+    .foto-welle { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .foto-welle .w1, .foto-welle .w3 { height: 220px; margin-top: 0; }
+    .foto-welle .w2 { grid-column: 1 / -1; order: -1; height: 240px; margin-top: 0; }
+}
+.kontakt-grid .foto-bogen { object-position: 50% 82%; }
+.foto-seite-blick { float: none; display: block; width: 100%; max-width: 420px; aspect-ratio: 16 / 9; margin: 1.5rem auto 0; }
+@media (max-width: 600px) { .foto-seite-hoch { max-width: 220px; } }
+.foto-nur-mobil { display: none; }
+@media (max-width: 600px) { .foto-nur-mobil { display: block; } .foto-nur-desktop { display: none; } }
